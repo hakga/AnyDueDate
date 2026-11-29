@@ -10,6 +10,8 @@ namespace App.Domain.Entities {
         public TargetUnit TargetUnit { get; set; } = null!;
         [Display(Name = "カテゴリー番号")]
         public short CategoryCode { get; set; }
+        [Display(Name = "サブカテゴリー番号")]
+        public short SubCategoryCode { get; set; }
         [Display(Name = "期限変更")]
         public int? ReplacedById { get; set; }
         public DueDateUnit? ReplacedBy { get; set; }
@@ -37,6 +39,7 @@ namespace App.Domain.Entities {
                 DueDate = newDueDate,
                 TargetUnit = TargetUnit,
                 CategoryCode = CategoryCode,
+                SubCategoryCode = SubCategoryCode,
                 OriginId = OriginId ?? Id,
                 CreatedAt = now
             };
