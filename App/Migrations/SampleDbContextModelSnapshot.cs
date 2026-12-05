@@ -22,7 +22,7 @@ namespace App.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("App.Domain.Entities.DueDateUnit", b =>
+            modelBuilder.Entity("App.Domain.Core.Entities.DueDateUnit", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,7 +65,7 @@ namespace App.Migrations
                     b.ToTable("DueDateUnits");
                 });
 
-            modelBuilder.Entity("App.Domain.Entities.Member", b =>
+            modelBuilder.Entity("App.Domain.Core.Entities.Member", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,7 +84,7 @@ namespace App.Migrations
                     b.ToTable("Members");
                 });
 
-            modelBuilder.Entity("App.Domain.Entities.TargetUnit", b =>
+            modelBuilder.Entity("App.Domain.Core.Entities.TargetUnit", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -110,19 +110,19 @@ namespace App.Migrations
                     b.ToTable("TargetUnits");
                 });
 
-            modelBuilder.Entity("App.Domain.Entities.DueDateUnit", b =>
+            modelBuilder.Entity("App.Domain.Core.Entities.DueDateUnit", b =>
                 {
-                    b.HasOne("App.Domain.Entities.DueDateUnit", "Origin")
+                    b.HasOne("App.Domain.Core.Entities.DueDateUnit", "Origin")
                         .WithMany()
                         .HasForeignKey("OriginId")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
-                    b.HasOne("App.Domain.Entities.DueDateUnit", "ReplacedBy")
+                    b.HasOne("App.Domain.Core.Entities.DueDateUnit", "ReplacedBy")
                         .WithOne()
-                        .HasForeignKey("App.Domain.Entities.DueDateUnit", "ReplacedById")
+                        .HasForeignKey("App.Domain.Core.Entities.DueDateUnit", "ReplacedById")
                         .OnDelete(DeleteBehavior.ClientNoAction);
 
-                    b.HasOne("App.Domain.Entities.TargetUnit", "TargetUnit")
+                    b.HasOne("App.Domain.Core.Entities.TargetUnit", "TargetUnit")
                         .WithMany()
                         .HasForeignKey("TargetUnitId")
                         .OnDelete(DeleteBehavior.ClientNoAction)

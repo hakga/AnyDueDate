@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using App.Domain.Entities;
-using App.Domain.Entities.Applications;
+using App.Domain.Core.Entities;
 
 namespace App.DB {
     public class SampleDbContext : DbContext {
@@ -32,34 +31,34 @@ namespace App.DB {
                 .OnDelete(DeleteBehavior.ClientNoAction);
             dueDate.HasIndex(unit => new { unit.OriginId, unit.ReplacedById, unit.DiscardedAt });
 
-            ConfigureApplications(modelBuilder);
+            ConfigureSubjects(modelBuilder);
         }
 
         /// <summary>
-        /// DueDateApplication の派生クラス（カテゴリー別の応用データ）を検出し、TPC でマップする。
+        /// Subject の派生クラス（カテゴリー別の応用データ）を検出し、TPC でマップする。
         /// 本体アセンブリと、派生コンテキスト（テスト用など）のアセンブリを対象にする。
         /// </summary>
-        private void ConfigureApplications(ModelBuilder modelBuilder) {
-            var applicationTypes = new[] { typeof(SampleDbContext).Assembly, GetType().Assembly }
+        private void ConfigureSubjects(ModelBuilder modelBuilder) {
+            var subjectTypes = new[] { typeof(SampleDbContext).Assembly, GetType().Assembly }
                 .Distinct()
                 .SelectMany(assembly => assembly.GetTypes())
-                .Where(type => type.IsClass && !type.IsAbstract && typeof(DueDateApplication).IsAssignableFrom(type))
+                .Where(type => type.IsClass && !type.IsAbstract && typeof(Subject).IsAssignableFrom(type))
                 .ToList();
-            if (applicationTypes.Count == 0) {
+            if (subjectTypes.Count == 0) {
                 return;
             }
 
-            modelBuilder.Entity<DueDateApplication>(application => {
-                application.UseTpcMappingStrategy();
-                application.HasKey(a => a.OriginUnitId);
-                application.Property(a => a.OriginUnitId).ValueGeneratedNever();
-                application.HasOne(a => a.OriginUnit)
+            modelBuilder.Entity<Subject>(subject => {
+                subject.UseTpcMappingStrategy();
+                subject.HasKey(a => a.OriginUnitId);
+                subject.Property(a => a.OriginUnitId).ValueGeneratedNever();
+                subject.HasOne(a => a.OriginUnit)
                     .WithOne()
-                    .HasForeignKey<DueDateApplication>(a => a.OriginUnitId)
+                    .HasForeignKey<Subject>(a => a.OriginUnitId)
                     .OnDelete(DeleteBehavior.ClientNoAction);
             });
 
-            foreach (var type in applicationTypes) {
+            foreach (var type in subjectTypes) {
                 modelBuilder.Entity(type).ToTable(type.Name + "s");
             }
         }

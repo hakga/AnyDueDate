@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using App.Domain.Entities;
+using App.Domain.Core.Entities;
 using FluentAssertions;
 
 namespace App.Tests.Unit;

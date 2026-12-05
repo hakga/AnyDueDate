@@ -1,4 +1,4 @@
-using App.Domain.Entities;
+using App.Domain.Core.Entities;
 using App.TestSupport;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;

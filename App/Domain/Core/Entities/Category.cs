@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace App.Domain.Entities {
+namespace App.Domain.Core.Entities {
     public class Category {
         public int Id { get; set; }
         [MaxLength(20)]

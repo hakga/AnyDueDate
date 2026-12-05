@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace App.Domain.Entities {
+namespace App.Domain.Core.Entities {
     public class TargetUnit {
         [Key]
         public int Id { get; set; }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using App.DB;
-using App.Domain.Repositories;
+using App.Domain.Core.Repositories;
 using App.Models;
 using System.Diagnostics;
 

@@ -1,4 +1,4 @@
-using App.Domain.Entities;
+using App.Domain.Core.Entities;
 using App.Infrastructure;
 using App.TestSupport;
 using FluentAssertions;

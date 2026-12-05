@@ -1,5 +1,4 @@
-using App.Domain.Entities;
-using App.Domain.Entities.Applications;
+using App.Domain.Core.Entities;
 using App.Extensions;
 using App.TestSupport;
 using FluentAssertions;
@@ -8,19 +7,19 @@ using Microsoft.EntityFrameworkCore;
 namespace App.Tests.Integration;
 
 /// <summary>テスト専用カテゴリーの応用データ。</summary>
-public sealed class TestCategoryApplication : DueDateApplication {
+public sealed class TestCategorySubject : Subject {
     public const short Code = 99;
     public override short CategoryCode => Code;
     public string Note { get; set; } = null!;
 
-    private TestCategoryApplication() { }
-    public TestCategoryApplication(DueDateUnit origin, DateTime now, string note) : base(origin, now) => Note = note;
+    private TestCategorySubject() { }
+    public TestCategorySubject(DueDateUnit origin, DateTime now, string note) : base(origin, now) => Note = note;
 }
 
-public sealed class DueDateApplicationTests {
+public sealed class SubjectTests {
     private static readonly DateTime Now = new(2026, 11, 23);
 
-    private static DueDateUnit NewOrigin(short categoryCode = TestCategoryApplication.Code) => new() {
+    private static DueDateUnit NewOrigin(short categoryCode = TestCategorySubject.Code) => new() {
         DueDate = new DateTime(2026, 12, 31),
         TargetUnit = new TargetUnit { pandaid = "P000000001", TargetName = "対象者" },
         CategoryCode = categoryCode,
@@ -30,7 +29,7 @@ public sealed class DueDateApplicationTests {
     private static async Task<int> SeedAsync(SqliteTestDatabase database) {
         await using var context = database.CreateContext();
         var origin = NewOrigin();
-        context.Add(new TestCategoryApplication(origin, Now, "拡張"));
+        context.Add(new TestCategorySubject(origin, Now, "拡張"));
         await context.SaveChangesAsync();
         return origin.Id;
     }
@@ -38,7 +37,7 @@ public sealed class DueDateApplicationTests {
     [Fact]
     [Trait("Category", "Unit")]
     public void カテゴリー番号が一致しない場合は登録できない() {
-        var act = () => new TestCategoryApplication(NewOrigin(categoryCode: 1), Now, "x");
+        var act = () => new TestCategorySubject(NewOrigin(categoryCode: 1), Now, "x");
 
         act.Should().Throw<InvalidOperationException>();
     }
@@ -58,14 +57,14 @@ public sealed class DueDateApplicationTests {
         }
 
         await using var readContext = database.CreateContext();
-        var current = await readContext.QueryCurrent<TestCategoryApplication>().SingleAsync();
+        var current = await readContext.QueryCurrent<TestCategorySubject>().SingleAsync();
 
-        current.Application.OriginUnitId.Should().Be(originId);
-        current.Application.Note.Should().Be("拡張");
+        current.Subject.OriginUnitId.Should().Be(originId);
+        current.Subject.Note.Should().Be("拡張");
         current.Current.DueDate.Should().Be(new DateTime(2027, 2, 28));
         current.Current.OriginId.Should().Be(originId);
         current.Target.pandaid.Should().Be("P000000001");
-        (await readContext.Set<TestCategoryApplication>().CountAsync()).Should().Be(1);
+        (await readContext.Set<TestCategorySubject>().CountAsync()).Should().Be(1);
     }
 
     [Fact]
@@ -86,8 +85,8 @@ public sealed class DueDateApplicationTests {
 
         updated.Should().Be(2);
         (await discardContext.DueDateUnits.CountAsync(u => u.DiscardedAt == Now)).Should().Be(2);
-        (await discardContext.QueryCurrent<TestCategoryApplication>().AnyAsync()).Should().BeFalse();
-        (await discardContext.Set<TestCategoryApplication>().CountAsync()).Should().Be(1, "応用データ自体は履歴として残る");
+        (await discardContext.QueryCurrent<TestCategorySubject>().AnyAsync()).Should().BeFalse();
+        (await discardContext.Set<TestCategorySubject>().CountAsync()).Should().Be(1, "応用データ自体は履歴として残る");
     }
 
     [Fact]

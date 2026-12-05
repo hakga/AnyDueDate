@@ -1,6 +1,5 @@
 ﻿using App.DB;
-using App.Domain.Entities;
-using App.Domain.Entities.Applications;
+using App.Domain.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace App.Extensions {
@@ -11,13 +10,13 @@ namespace App.Extensions {
             units.Where(u => u.ReplacedById == null && u.DiscardedAt == null);
 
         /// <summary>指定カテゴリーの応用データと、その最新の期限・対象者を取得する。</summary>
-        public static IQueryable<CurrentApplication<TApplication>> QueryCurrent<TApplication>(this SampleDbContext db)
-            where TApplication : DueDateApplication =>
-            from application in db.Set<TApplication>()
+        public static IQueryable<CurrentSubject<TSubject>> QueryCurrent<TSubject>(this SampleDbContext db)
+            where TSubject : Subject =>
+            from subject in db.Set<TSubject>()
             from current in db.DueDateUnits.WhereCurrent()
-            where current.Id == application.OriginUnitId || current.OriginId == application.OriginUnitId
-            select new CurrentApplication<TApplication> {
-                Application = application,
+            where current.Id == subject.OriginUnitId || current.OriginId == subject.OriginUnitId
+            select new CurrentSubject<TSubject> {
+                Subject = subject,
                 Current = current,
                 Target = current.TargetUnit
             };

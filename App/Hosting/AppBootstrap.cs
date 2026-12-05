@@ -1,5 +1,5 @@
 ﻿using App.DB;
-using App.Domain.Repositories;
+using App.Domain.Core.Repositories;
 using App.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 

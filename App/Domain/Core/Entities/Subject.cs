@@ -1,14 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace App.Domain.Entities.Applications {
+namespace App.Domain.Core.Entities {
     /// <summary>
     /// 応用データ（カテゴリー別機能用の拡張データ）の基底。
-    /// ※ここでの "Application" はASP.NETのアプリケーションや「申請」ではなく「応用データ」を指す。
+    /// ※ "Subject" はカテゴリー別機能で扱う「応用データ」を指す。
     /// 原初の <see cref="DueDateUnit"/> と主キーを共有し（1:0..1）、期限変更後の版とも共有される。
     /// 派生クラスはカテゴリーごとに独立したテーブル（TPC）にマップされる。
     /// </summary>
-    public abstract class DueDateApplication {
+    public abstract class Subject {
         /// <summary>原初 DueDateUnit の Id（期限変更後も不変）</summary>
         [Key]
         public int OriginUnitId { get; private set; }
@@ -22,9 +22,9 @@ namespace App.Domain.Entities.Applications {
         public DateTime CreatedAt { get; private set; }
 
         /// <summary>EF Core 用</summary>
-        protected DueDateApplication() { }
+        protected Subject() { }
 
-        protected DueDateApplication(DueDateUnit origin, DateTime now) {
+        protected Subject(DueDateUnit origin, DateTime now) {
             ArgumentNullException.ThrowIfNull(origin);
             if (origin.OriginId is not null || origin.ReplacedById is not null)
                 throw new InvalidOperationException("応用データは原初の DueDateUnit にのみ登録できます");

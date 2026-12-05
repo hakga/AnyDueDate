@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace App.Domain.Entities {
+namespace App.Domain.Core.Entities {
     public class Member {
         public int Id { get; set; }
         [Display(Name = "氏名")]
