@@ -49,6 +49,9 @@ namespace App.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("int");
 
+                    b.Property<short>("SubCategoryCode")
+                        .HasColumnType("smallint");
+
                     b.Property<int>("TargetUnitId")
                         .HasColumnType("int");
 
