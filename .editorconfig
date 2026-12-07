@@ -1,5 +1,8 @@
 ﻿root = true
 
+[*.{cs,cshtml,css,scss,js,ts,razor}]
+charset = utf-8-bom
+
 [App/**/*.cs]
 charset = utf-8-bom
 
