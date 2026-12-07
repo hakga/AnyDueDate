@@ -26,13 +26,10 @@ namespace App.Controllers {
         public IActionResult Privacy() {
             ViewBag.MySetting = _config["MySetting"];
             return View();
-        }root = true
-
-[*]
-charset = utf-8-bom
+        }
 
         public async Task<IActionResult> Sample(int? id) {
-            var member = await _context.Members.FirstOrDefaultAsync();     // DB����1���擾�i�T���v���p�j
+            var member = await _context.Members.FirstOrDefaultAsync();     // DBから1件取得（サンプル用）
             if (id != null) {
             member =await _context.Members.FirstOrDefaultAsync(r => r.Id == id);
             }
@@ -40,7 +37,7 @@ charset = utf-8-bom
         }
         public async Task<IActionResult> Samples() {
             _logger.LogInformation("LogInformation.");
-            var members = _loaderMembers.Load();        // �ˑ��������ς݂̃f�[�^�ǂݏo��
+            var members = _loaderMembers.Load();        // DIで注入したリーダーからメンバーを読み出し
             return View(members);
         }
 
