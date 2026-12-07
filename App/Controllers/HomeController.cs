@@ -26,7 +26,10 @@ namespace App.Controllers {
         public IActionResult Privacy() {
             ViewBag.MySetting = _config["MySetting"];
             return View();
-        }
+        }root = true
+
+[*]
+charset = utf-8-bom
 
         public async Task<IActionResult> Sample(int? id) {
             var member = await _context.Members.FirstOrDefaultAsync();     // DB����1���擾�i�T���v���p�j
